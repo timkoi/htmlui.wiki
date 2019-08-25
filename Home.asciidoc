@@ -1,0 +1,6 @@
+Welcome to the HTMLUI wiki!
+
+HTMLUI is a GUI framework for Ruby that allows you to create HTML web pages that can serve as GUIs and call Ruby code. In some ways, HTMLUI is similar to Electron, except you use Ruby and not Node.js.
+
+You might be interested in checking out the
+* Tutorial
