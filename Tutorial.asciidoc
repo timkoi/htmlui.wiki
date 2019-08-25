@@ -1,6 +1,6 @@
 HTMLUI provides functions for creating and interacting with GUIs written in HTML from Ruby as well as calling Ruby code from HTML.
 
-A beautiful hello world application in HTMLUI will consist of `index.html` and `app.rb`, below are the contents of both of these files:
+A really simple HTML+CSS+Ruby hello world application in HTMLUI will consist of `index.html` and `app.rb`, below are the contents of both of these files:
 
 `index.html`:
 [source,html]
@@ -28,10 +28,10 @@ background: linear-gradient(45deg, rgba(0,128,0,1) 0%, rgba(255,255,0,1) 100%);
 `app.rb`:
 [source,ruby]
 ----
-require 'htmlui'
+require 'htmlui' # import the HTMLUI library
 
-$ui = HTMLUI.new
-$ui.render 'index.html'
+$ui = HTMLUI.new # create a new instance of the HTMLUI class
+$ui.render 'index.html' # render "index.html"
 ----
 
 When you run `app.rb`, you should see this:
