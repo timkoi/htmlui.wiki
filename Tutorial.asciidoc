@@ -1,0 +1,38 @@
+HTMLUI provides functions for creating and interacting with GUIs written in HTML from Ruby as well as calling Ruby code from HTML.
+
+A beautiful hello world application in HTMLUI will consist of `index.html` and `app.rb`, below are the contents of both of these files:
+
+`index.html`:
+[source,html]
+----
+<style> 
+div { width:100%; height:100%; } 
+.layer-1 { width:200px; height:200px; }
+.layer-1{
+background: -moz-linear-gradient(45deg, rgba(0,128,0,1) 0%, rgba(255,255,0,1) 100%);
+background: -webkit-linear-gradient(45deg, rgba(0,128,0,1) 0%, rgba(255,255,0,1) 100%);
+background: -o-linear-gradient(45deg, rgba(0,128,0,1) 0%, rgba(255,255,0,1) 100%);
+background: -ms-linear-gradient(45deg, rgba(0,128,0,1) 0%, rgba(255,255,0,1) 100%);
+background: linear-gradient(45deg, rgba(0,128,0,1) 0%, rgba(255,255,0,1) 100%);
+}
+
+</style>
+
+<div class='layer-1' style='width: 100%; height: 100%' >
+    <center><div style='opacity: 0.5; font-family: Helvetica; background-color: #91E6B3; width: 200px; height: 120px'>
+         <h2>Hello world!</h2>
+    </div></center>
+</div>
+----
+
+`app.rb`:
+[source,ruby]
+----
+require 'htmlui'
+
+$ui = HTMLUI.new
+$ui.render 'index.html'
+----
+
+When you run `app.rb`, you should see this:
+image::https://dl.dropboxusercontent.com/s/z37y917ttcwbnmp/helloworldhtmlui.png[Hello world]
