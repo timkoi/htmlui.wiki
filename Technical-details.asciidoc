@@ -1,0 +1,4 @@
+HTMLUI uses `ruby-qml` under the hood. It loads a really tiny QML application with WebEngineView as the only control. All of the navigation-related signals are handled by the `HTMLUIController` - an internal class that is not meant to be accessed directly. The frontend (`HTMLUI` class) can access that class directly to interact with the WebEngineView control.
+
+This means that to port HTMLUI to a different toolkit or platform, you just need to implement all of the `HTMLUI` class functions and you don't need to implement any other "internal" classes as they are meant just to provide a bridge between QML and the main `HTMLUI` frontend class.
+
