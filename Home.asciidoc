@@ -4,6 +4,6 @@ HTMLUI is a GUI framework for Ruby that allows you to create HTML web pages that
 
 You might be interested in checking out the
 [squares]
-* tutorial[Tutorial]
+* https://github.com/timkoi/htmlui/wiki/Tutorial[Tutorial]
 * https://rubydoc.info/github/timkoi/htmlui/master[Documentation]
 * htmlui-port[Porting guide]
