@@ -6,4 +6,4 @@ You might be interested in checking out the
 [squares]
 * https://github.com/timkoi/htmlui/wiki/Tutorial[Tutorial]
 * https://rubydoc.info/github/timkoi/htmlui/master[Documentation]
-* htmlui-port[Porting guide]
+* https://github.com/timkoi/htmlui/wiki/Technical-details[Technical details]
