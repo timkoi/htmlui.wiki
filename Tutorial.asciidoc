@@ -38,4 +38,82 @@ When you run `app.rb`, you should see this:
 
 image::https://dl.dropboxusercontent.com/s/z37y917ttcwbnmp/helloworldhtmlui.png[Hello world]
 
-TODO
+== Creating a registration form
+First, let's create a form in our HTML file:
+`index.html`:
+[source,html]
+----
+<style> 
+div { width:100%; height:100%; } 
+.layer-1 { width:200px; height:200px; }
+.layer-1{
+background: -moz-linear-gradient(45deg, rgba(0,128,0,1) 0%, rgba(255,255,0,1) 100%);
+background: -webkit-linear-gradient(45deg, rgba(0,128,0,1) 0%, rgba(255,255,0,1) 100%);
+background: -o-linear-gradient(45deg, rgba(0,128,0,1) 0%, rgba(255,255,0,1) 100%);
+background: -ms-linear-gradient(45deg, rgba(0,128,0,1) 0%, rgba(255,255,0,1) 100%);
+background: linear-gradient(45deg, rgba(0,128,0,1) 0%, rgba(255,255,0,1) 100%);
+}
+
+</style>
+
+<div class='layer-1' style='width: 100%; height: 100%' >
+    <center><div style='opacity: 0.85; font-family: Helvetica; background-color: #91E6B3; width: 450px;' id="form">
+         <p>Please register an account to continue</p>
+         <p>Full name: <input id="name" type="text" /></p>
+         <p>Nickname: <input id="nickname" type="text" /></p>
+         <p>Password: <input type="password" id="passwd" /> (<a href="rb:randompassword">Random</a>)</p>
+         <p style="vertical-align: middle; width: 100px; height: 20px; background-color: dodgerblue; color: white; border: 1px solid dodgerblue"><a href="rb:checkinfo" style="text-decoration: none; color: white;">Sign up</a></p>
+    </div></center>
+</div>
+----
+
+Notice that:
+[squares]
+- the `id` HTML attribute is specified for all of the form fields. This is needed so that we could access the value of these fields from Ruby.
+- the `href` HTML attribute for the "Sign up" link points to the URL `rb:checkinfo` - this URL will call a Ruby function called `checkinfo` (same for the "Random" link that runs the `randompassword` method the same way).
+
+And here is the updated `app.rb` that has two new functions that we call from our HTML: `checkinfo` and `randompassword`. The first one will verify the contents of the registration form and, if everything is fine, will show the message "Registration complete" and hide the form. The second one will generate a new password, show a message with the password and fill the `passwd` field with that new password automatically:
+[source,ruby]
+----
+require 'htmlui' # import the HTMLUI library
+require 'digest/sha1'
+
+$ui = HTMLUI.new # create a new instance of the HTMLUI class
+
+def randompassword
+	# change the value of the 'passwd' HTML element to the random
+	# password
+	
+	password = Digest::SHA1.hexdigest(rand(10).to_s)[0...9]
+	$ui.alert("Your new password is #{password}.")
+	$ui['passwd'] = password
+end
+
+def checkinfo 
+	# this is the function we are calling from our "index.html"
+	# when the user clicks the "Sign up" link
+	
+	fullname = $ui['name'] # using [] you can get the value of a 
+			       # HTML element if you know its ID.
+	
+	nickname = $ui['nickname']
+	password = $ui['passwd']
+	if fullname.empty? || nickname.empty? || password.empty? then
+		# the alert() method of the HTMLUI class allows us
+		# to display an alert
+		$ui.alert("Please fill all these fields first.")
+		return
+	elsif nickname.include? ' ' then
+		$ui.alert("A nickname (aka your username) cannot contain spaces.")
+		return
+	elsif password.length < 8 then
+		$ui.alert("A password must be 8 or more symbols long.")
+		return
+	end
+	
+	$ui.hide("form") # hide our form
+	$ui.alert("Registration complete!")
+end
+
+$ui.render 'index.html' # render "index.html"
+----
