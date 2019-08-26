@@ -119,4 +119,5 @@ $ui.render 'index.html' # render "index.html"
 ----
 
 When you run `app.rb`, your application will look like this:
+
 image::https://dl.dropboxusercontent.com/s/owxy49uoah3km3f/registrationformhtmlui.png[Registration form]
